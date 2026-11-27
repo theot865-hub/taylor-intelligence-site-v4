@@ -9,3 +9,8 @@
 /contact    /   200
 
 /portfolio  /websites/  301
+
+# Company links already delivered in prospect emails open the homepage.
+/software             /  302
+/software/            /  302
+/software/index.html  /  302

@@ -1,12 +1,18 @@
 # Taylor Intelligence site — project handoff
 
-Updated: November 19, 2026 (America/Vancouver)
+Updated: November 27, 2026 (America/Vancouver)
 
 This is the starting point for Theo or another AI. Theo is new to coding and
 should not need to remember the setup. Keep this file current when the code,
 setup or deployment state changes. Explain commands and results plainly.
 
 ## Current status
+
+### November 27 — company links in sent emails
+
+Prospect emails use [Visit Taylor Intelligence](https://taylorintelligence.ai/) for company information. Earlier messages contained the literal path `/software/`. The root `_redirects` sends that path, its slashless form and its index-file alias to the homepage with HTTP 302. These exact rules cover direct visits too. The site's navigation, sitemap and canonical tags use `/software/overview/` for the dedicated service page. Calendar and meeting links have their own destinations.
+
+Release base was `6cc63af` on `codex/automotive-positioning-20261111`. Run `node --test tests/*.test.mjs`. After the release build, verify the old URL returns a redirect to the root and the homepage and service overview each return 200. The Taylor Intelligence site note in the Brain holds the deployment receipt.
 
 ### November 19 — restore the private-preview publication boundary (approved release)
 

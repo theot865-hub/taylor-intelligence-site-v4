@@ -53,11 +53,19 @@ test('historical owned paid receipts remain readable after retirement', async ()
 
 test('unrelated service pages and private receipt endpoints keep their existing routing', async () => {
   const worker = createWorker(() => { throw new Error('No Stripe call permitted'); });
-  for (const path of ['/websites/', '/marketing/', '/software/']) {
+  for (const path of ['/websites/', '/marketing/', '/software/overview/']) {
     assert.equal(await (await worker.fetch(new Request(origin + path), env)).text(), `asset:${path}`);
   }
   const response = await worker.fetch(new Request(origin + '/api/ai-intensive/booking-receipts'), env);
   assert.notEqual(response.status, 410, 'Private receipt handler remains responsible for authentication');
+});
+
+test('company links in previously delivered emails redirect to the homepage', () => {
+  const rules = read('_redirects').split(/\r?\n/).map(line => line.trim().split(/\s+/));
+  for (const path of ['/software', '/software/', '/software/index.html']) {
+    assert.deepEqual(rules.find(([source]) => source === path), [path, '/', '302']);
+  }
+  assert.ok(!rules.some(([source]) => source === '/' || source === '/software/overview/'));
 });
 
 test('all former campaign entry pages close bookings, payments and ad tracking', () => {
@@ -73,10 +81,10 @@ test('all former campaign entry pages close bookings, payments and ad tracking',
 });
 
 test('agency pages remove Education while retaining automotive services and historical receipts', () => {
-  for (const path of ['index.html', 'websites/index.html', 'marketing/index.html', 'software/index.html', 'principles/index.html']) {
+  for (const path of ['index.html', 'websites/index.html', 'marketing/index.html', 'software/overview/index.html', 'principles/index.html']) {
     const html = read(path);
     assert.doesNotMatch(html, /company-checkout|extra-employees|Four live group calls|\$1,200|href="\/(?:ai-intensive|education)\//);
-    assert.match(html, /href="\/software\/"/);
+    assert.match(html, /href="\/software\/overview\/"/);
     assert.match(html, /data-lead-form/);
   }
   assert.doesNotMatch(read('index.html'), /education-section|id="education"|AI Intensive/);
