@@ -1,12 +1,24 @@
 # Taylor Intelligence site — project handoff
 
-Updated: November 27, 2026 (America/Vancouver)
+Updated: December 4, 2026 (America/Vancouver)
 
 This is the starting point for Theo or another AI. Theo is new to coding and
 should not need to remember the setup. Keep this file current when the code,
 setup or deployment state changes. Explain commands and results plainly.
 
 ## Current status
+
+### December 4 — Theo’s Claude Academy coursework
+
+Theo’s bio in the homepage team section (`/#studio`) links to his Claude
+Academy course completion badge. The provider’s verification address comes
+from the badge issued to Theo on December 4. The link describes individual
+coursework. It makes no company accreditation or partnership claim.
+This change starts from release `a844da1`. All 157 repository tests passed.
+Chrome checks at 390px and 1440px confirmed the link fits inside Theo’s bio.
+The provider’s public page showed the course, Theo’s name and the issue date.
+To check publication, open
+`https://taylorintelligence.ai/#studio` and follow the course title in Theo’s bio.
 
 ### November 27 — company links in sent emails
 
