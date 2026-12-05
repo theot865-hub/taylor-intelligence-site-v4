@@ -10,22 +10,25 @@ setup or deployment state changes. Explain commands and results plainly.
 
 ### December 4 — AWS and IBM course credentials
 
-The homepage `/#credentials` section lists Theo August Taylor's individual AWS
-and IBM courses before the team section. Edit the titles and holder in
-`index.html` and the layout in `home-colour.css`. The two local PNGs under
-`assets/brands/` are the issuer marks from his certificates.
+The homepage starts with “Operational AI for formulation and manufacturing”.
+Its introduction and “Talk through your workflow” link sit below the headline.
+The link takes visitors to the contact section at `#start`. Theo August
+Taylor’s AWS and IBM course credentials sit on the right on desktop and
+follow the button on narrower screens. The direct link is `/#credentials`.
 
-Both Coursera verification links belong in the last row of each shared agency
-footer. The five copies live in `index.html`, `software/overview/index.html`,
-`principles/index.html`, `websites/index.html`, and `marketing/index.html`.
-`service-pages.css` styles that row.
+Edit the headline, introduction and course titles in `index.html`. The layout
+is in `automotive.css`. The two local PNGs under `assets/brands/` are the issuer
+marks from Theo's certificates. Coursera verification links belong in the last
+row of each shared agency footer. The five copies live in `index.html`,
+`software/overview/index.html`, `principles/index.html`, `websites/index.html`,
+and `marketing/index.html`. The footer styles are in `service-pages.css`.
 
-This revision starts at `75062d98`. All 157 regression tests passed. Chrome
-checked the section and the five footers at widths from 320 to 1440 pixels.
-Both verification URLs resolved to the corresponding Coursera records.
-Production uses the existing `codex/automotive-positioning-20261111` branch.
-To verify a release, check its Workers build and the canonical homepage and
-footer. The dated project workspace keeps the release receipt and previews.
+The homepage revision starts at production commit `36cebbc0454c`. All 157
+tests passed with `node --test tests/*.test.mjs`. Chrome checked the layout,
+contact button, credentials anchor and homepage footer at widths of 320,
+390, 768, 1100, 1101, 1222 and 1440 pixels. Production deploys from
+`codex/automotive-positioning-20261111`; verify the Workers build and the
+homepage after pushing. The dated workspace contains the release receipts.
 
 ### December 4 — Theo’s Claude Academy coursework
 

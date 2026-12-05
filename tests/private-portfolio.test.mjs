@@ -24,7 +24,9 @@ test('private screenshot files stay recoverable but are excluded from deployed a
 
 test('privacy correction preserves the current offer, client logo and other portfolio work', () => {
   const home = read('index.html');
-  assert.match(home, /Operational AI\.<\/span> <span>Built for formulators\./);
+  const headline = home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1];
+  assert.equal(headline?.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(),
+    'Operational AI for formulation and manufacturing');
   assert.match(home, /<section[^>]+id="websites"[^>]+hidden>/);
   assert.match(home, /src="\/ai-intensive\/logos\/big-o-tires\.png" alt="Big O Tires"/);
   assert.match(read('websites/index.html'), /name="robots" content="noindex, nofollow"/);
