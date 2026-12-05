@@ -14,7 +14,10 @@ The homepage starts with “Operational AI for formulation and manufacturing”.
 Its introduction and “Talk through your workflow” link sit below the headline.
 The link takes visitors to the contact section at `#start`. Theo August
 Taylor’s AWS and IBM course credentials sit on the right on desktop and
-follow the button on narrower screens. The direct link is `/#credentials`.
+follow the button on narrower screens. The two rows each show the issuer mark
+and course title, with a single divider between them at every width.
+The section’s accessible label identifies Theo as the holder. Its direct link
+is `/#credentials`.
 
 Edit the headline, introduction and course titles in `index.html`. The layout
 is in `automotive.css`. The two local PNGs under `assets/brands/` are the issuer
@@ -23,7 +26,7 @@ row of each shared agency footer. The five copies live in `index.html`,
 `software/overview/index.html`, `principles/index.html`, `websites/index.html`,
 and `marketing/index.html`. The footer styles are in `service-pages.css`.
 
-The homepage revision starts at production commit `36cebbc0454c`. All 157
+The homepage revision starts at production commit `72c8dd559fd1`. All 157
 tests passed with `node --test tests/*.test.mjs`. Chrome checked the layout,
 contact button, credentials anchor and homepage footer at widths of 320,
 390, 768, 1100, 1101, 1222 and 1440 pixels. Production deploys from
