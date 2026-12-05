@@ -8,6 +8,19 @@ setup or deployment state changes. Explain commands and results plainly.
 
 ## Current status
 
+### December 4 — homepage client logos
+
+The homepage client row is at `/#clients`. In `green.css`, Szolyd now uses a
+54px image box on larger screens and a 44px box at widths up to 600px.
+The Tire X logo uses the existing outlined SVG with its original red X
+(#ED1C24). Its named class in `index.html` removes the shared grayscale filter.
+The logo revision starts from `e9ccce4`. All 157 tests passed. Chrome checks
+at 320, 390, 601, 768 and 1440px verified the seven logos fit without overlap.
+The production release branch is `codex/automotive-positioning-20261111`.
+The public review link is `https://taylorintelligence.ai/#clients`.
+To reopen the preview, run `python3 -m http.server 4197 --bind 127.0.0.1`
+from the site directory and visit `http://127.0.0.1:4197/#clients`.
+
 ### December 4 — AWS and IBM course credentials
 
 The homepage starts with “Operational AI for formulation and manufacturing”.

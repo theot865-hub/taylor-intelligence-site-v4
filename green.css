@@ -11,12 +11,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #2e6f4e;outline-offset:5p
 .hero-intro{position:absolute;right:5.4%;top:155px;width:38%;color:#516257;font-size:14px;line-height:1.65}
 .hero-intro p{margin-bottom:14px}.green-link{display:inline-flex;align-items:center;gap:24px;font-size:12px;font-weight:600;color:#2e6f4e;text-decoration:none;border-bottom:1px solid #2e6f4e;padding-bottom:5px}
 .terrain-toggle{position:fixed;top:17vh;right:4%;z-index:5;color:#c3decc;font:10px system-ui;background:#0b161280;border:1px solid #c3decc55;padding:8px 12px;cursor:pointer}
-.client-proof{margin-top:32px;display:flex;gap:35px;align-items:center;padding:22px 0;border-top:1px solid #dce5de;border-bottom:1px solid #dce5de}
+.client-proof{margin-top:32px;scroll-margin-top:30vh;display:flex;gap:35px;align-items:center;padding:22px 0;border-top:1px solid #dce5de;border-bottom:1px solid #dce5de}
 .client-proof>p{font-size:10px;color:#677c6d;white-space:nowrap}
 .client-logos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;gap:30px;width:100%}
 .client-logos>div{height:44px;display:flex;align-items:center;justify-content:center}
 .client-logos img{width:100%;max-width:135px;height:36px;object-fit:contain;filter:grayscale(1);mix-blend-mode:multiply}
-.client-logos>.client-logo-big-o img,.client-logos>.client-logo-szolyd img,.client-logos>.client-logo-cct img{filter:none;mix-blend-mode:normal}
+.client-logos>.client-logo-tire-x img,.client-logos>.client-logo-big-o img,.client-logos>.client-logo-szolyd img,.client-logos>.client-logo-cct img{filter:none;mix-blend-mode:normal}
+.client-logos>.client-logo-szolyd{height:54px}
+.client-logos>.client-logo-szolyd img{height:100%}
 .client-logos>.client-logo-big-o img{height:42px}
 .client-logos>.client-logo-stone img{filter:none;mix-blend-mode:normal;height:32px;max-width:110px}
 .client-logos>.client-logo-omen img{height:48px}
@@ -41,13 +43,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #2e6f4e;outline-offset:5p
  .terrain-toggle{display:none}.hero-video-bg{height:220px}.panel{padding:30px 26px}
  .hero-title{position:static;font-size:40px;max-width:100%;margin-bottom:20px}.hero-title br{display:none}.hero-title br:after{content:' '}
  .hero-intro{position:static;width:auto;font-size:13px;margin-bottom:28px}.hero-intro br{display:none}
- .client-proof{margin-top:24px;display:block;padding:20px 0}.client-proof>p{text-align:center;margin-bottom:15px}.client-logos{gap:18px}
+ .client-proof{margin-top:24px;scroll-margin-top:85px;display:block;padding:20px 0}.client-proof>p{text-align:center;margin-bottom:15px}.client-logos{gap:18px}
  .green-work,.green-services,.green-software,.green-about,.start{scroll-margin-top:85px}
  .green-heading h2,.green-software h2,.green-about h2{font-size:34px}
 }
 @media(max-width:600px){
  .hero-video-bg{height:165px}.panel{padding:25px 20px}.hero-title{font-size:34px;line-height:1.1;max-width:360px}
  .client-logos{grid-template-columns:repeat(6,1fr);gap:12px 18px}.client-logos>div{grid-column:span 2;height:33px}.client-logos img{height:29px}.client-logos>.client-logo-stone img{height:28px}.client-logos>.client-logo-big-o img,.client-logos>.client-logo-knot img{height:32px}
+ .client-logos>.client-logo-szolyd{height:44px}
  .green-work{padding:30px 0 40px}.green-heading{display:block;margin-bottom:24px}.green-heading>p{margin-top:16px}.green-heading h2,.green-software h2,.green-about h2{font-size:30px}
  .work-grid{grid-template-columns:1fr;gap:28px}.work-card:last-child>a{display:block}.work-card:last-child .work-image{aspect-ratio:1.44}.work-card:last-child .work-caption{display:flex;padding:15px 0 0}.work-card:last-child .work-status{margin-top:0}.work-caption h3{font-size:16px}.work-status{font-size:9px}
  .expertise-grid{grid-template-columns:1fr;gap:30px}.expertise-grid p{min-height:0;max-width:38ch}.green-services{padding:32px 0 42px}.green-software{grid-template-columns:1fr;gap:25px;padding:35px 0}.green-about{padding:35px 0}.green-footer{margin-top:45px;gap:15px}.green-footer a{margin-left:0;margin-right:18px}
