@@ -1,3 +1,75 @@
+/* Theo's course credentials sit between the service and team sections. */
+.course-credentials {
+  margin-block: clamp(36px, 5vw, 78px) 0;
+  padding-bottom: clamp(28px, 4vw, 64px);
+  color: #191b19;
+  scroll-margin-top: 32vh;
+}
+.credentials-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid currentColor;
+}
+.credentials-heading h2 {
+  margin: 0;
+  font: 400 clamp(27px, 3vw, 41px)/1.12 'Archivo Black', system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+.credentials-heading p {
+  margin: 0;
+  font: 600 13px/1.6 Manrope, system-ui, sans-serif;
+}
+.credentials-heading p span { margin-inline: .4em; color: #868982; }
+.credentials-heading time { color: #565a55; font-weight: 400; }
+.credential-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: clamp(22px, 3vw, 40px) 0;
+  list-style: none;
+  border-bottom: 1px solid #c7cac5;
+}
+.credential-spread li {
+  display: grid;
+  grid-template-rows: 60px auto;
+  align-content: start;
+  gap: 20px;
+  padding-inline-end: clamp(16px, 3vw, 44px);
+}
+.credential-spread li + li {
+  padding-inline: clamp(20px, 3.5vw, 52px) 0;
+  border-inline-start: 1px solid #c7cac5;
+}
+.credential-logo { display: block; align-self: center; object-fit: contain; object-position: left center; }
+.credential-spread h3 {
+  max-width: 29ch;
+  margin: 0;
+  font: 600 clamp(20px, 2vw, 29px)/1.25 Manrope, system-ui, sans-serif;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+@media (max-width: 1100px) {
+  .course-credentials { scroll-margin-top: 85px; }
+}
+@media (max-width: 600px) {
+  .credential-spread { grid-template-columns: 1fr; padding: 0; }
+  .credential-spread li, .credential-spread li + li {
+    grid-template: auto / 74px minmax(0, 1fr);
+    align-items: center;
+    gap: 17px;
+    padding: 24px 0;
+    border-inline-start: 0;
+  }
+  .credential-spread li + li { border-top: 1px solid #d7d9d5; }
+  .credential-logo { max-width: 100%; height: auto; }
+  .credential-logo-aws { width: 63px; }
+  .credential-spread h3 { font-size: 19px; text-wrap: initial; }
+}
+
 /* A quiet black-dot gradient connects the closing section to the terrain. */
 .home-closing{
   position:relative;

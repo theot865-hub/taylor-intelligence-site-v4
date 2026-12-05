@@ -105,6 +105,26 @@ body{--brand-dark:#202020;--brand-accent:#303030;--brand-accent-hover:#000;--bod
 .footer-contact a{overflow-wrap:anywhere}
 .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #e4e4df;padding:18px 0 0;font-size:10px}
 .footer-legal{display:flex;align-items:center;gap:22px}
+.green-footer .credential-verification {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 18px;
+  margin-top: 12px;
+  font: 500 12px/1.5 Manrope, system-ui, sans-serif;
+}
+.credential-verification span { font-weight: 650; }
+.green-footer .credential-verification a {
+  display: inline-block;
+  margin: 0;
+  padding-block: 6px;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+@media (max-width: 480px) {
+  .credential-verification span { flex-basis: 100%; }
+  .green-footer .credential-verification a { padding-block: 10px; }
+}
 .green-footer .terrain-toggle{position:static;z-index:auto;background:transparent;border:0;padding:8px 0;color:#666;font:inherit;cursor:pointer;min-height:32px}
 .green-footer .terrain-toggle:hover{color:#111;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1000px){.footer-main{grid-template-columns:1.2fr 1fr 1fr;gap:28px}.footer-contact{grid-column:1/-1;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:14px 24px}}

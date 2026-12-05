@@ -8,6 +8,25 @@ setup or deployment state changes. Explain commands and results plainly.
 
 ## Current status
 
+### December 4 — AWS and IBM course credentials
+
+The homepage `/#credentials` section lists Theo August Taylor's individual AWS
+and IBM courses before the team section. Edit the titles and holder in
+`index.html` and the layout in `home-colour.css`. The two local PNGs under
+`assets/brands/` are the issuer marks from his certificates.
+
+Both Coursera verification links belong in the last row of each shared agency
+footer. The five copies live in `index.html`, `software/overview/index.html`,
+`principles/index.html`, `websites/index.html`, and `marketing/index.html`.
+`service-pages.css` styles that row.
+
+This revision starts at `75062d98`. All 157 regression tests passed. Chrome
+checked the section and the five footers at widths from 320 to 1440 pixels.
+Both verification URLs resolved to the corresponding Coursera records.
+Production uses the existing `codex/automotive-positioning-20261111` branch.
+To verify a release, check its Workers build and the canonical homepage and
+footer. The dated project workspace keeps the release receipt and previews.
+
 ### December 4 — Theo’s Claude Academy coursework
 
 Theo’s bio in the homepage team section (`/#studio`) links to his Claude
