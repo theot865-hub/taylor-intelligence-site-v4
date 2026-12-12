@@ -1,12 +1,36 @@
 # Taylor Intelligence site — project handoff
 
-Updated: December 4, 2026 (America/Vancouver)
+Updated: December 11, 2026 (America/Vancouver)
 
 This is the starting point for Theo or another AI. Theo is new to coding and
 should not need to remember the setup. Keep this file current when the code,
 setup or deployment state changes. Explain commands and results plainly.
 
 ## Current status
+
+### December 11 — SEO audit fixes (minified assets, metadata, sitemap)
+
+A Semrush-style crawl of the five public pages found unminified CSS/JS, a
+70-character homepage title, a 170-character homepage description, and the
+paused `/websites/` and `/marketing/` pages (which carry `noindex, nofollow`)
+still listed in `sitemap.xml`. Fixes:
+
+- Pages now load minified copies such as `site-base.min.css` and
+  `terrain.min.js`. **Edit the readable files** (`site-base.css`, `terrain.js`
+  and so on), then run `node scripts/minify-assets.mjs` and commit both. The
+  script runs esbuild through `npx`. `tests/minified-assets.test.mjs` fails if
+  a minified copy is missing, out of date, or not the file the pages load.
+- The homepage title is now “AI for formulation and manufacturing | Taylor
+  Intelligence” (58 characters), matching og:title and twitter:title. The meta
+  description is 129 characters; the message is unchanged.
+- `sitemap.xml` lists only the three indexable pages. The paused routes stay
+  reachable and noindexed, as before.
+
+Not changed in code: `http://` and `https://www.` addresses serve pages
+instead of redirecting to `https://taylorintelligence.ai/`. Canonical tags
+already point to the apex. A redirect needs Cloudflare zone settings (Always
+Use HTTPS and a www → apex redirect rule), because static assets are served
+before the Worker runs.
 
 ### December 4 — homepage client logos
 
