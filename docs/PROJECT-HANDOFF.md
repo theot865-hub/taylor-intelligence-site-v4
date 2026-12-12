@@ -26,11 +26,12 @@ still listed in `sitemap.xml`. Fixes:
 - `sitemap.xml` lists only the three indexable pages. The paused routes stay
   reachable and noindexed, as before.
 
-Not changed in code: `http://` and `https://www.` addresses serve pages
-instead of redirecting to `https://taylorintelligence.ai/`. Canonical tags
-already point to the apex. A redirect needs Cloudflare zone settings (Always
-Use HTTPS and a www → apex redirect rule), because static assets are served
-before the Worker runs.
+Redirects live in Cloudflare, not in this repo: SSL/TLS → Edge Certificates
+→ **Always Use HTTPS** is on, and Rules → Redirect Rules has **Redirect from
+WWW to root** (`https://www.*` → `https://${1}`, 301, query string kept).
+Verified December 11: `http://`, `www.` and `http://www.` addresses all end at
+`https://taylorintelligence.ai/` with the path kept. They can't be done in
+code because static assets are served before the Worker runs.
 
 ### December 4 — homepage client logos
 
