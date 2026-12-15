@@ -10,6 +10,23 @@ setup or deployment state changes. Explain commands and results plainly.
 
 ### December 14 — manufacturers, distributors and a new phone layout
 
+**Live verification and video controls, December 14.** The first release
+`d33724b7cd14f9756b16e9135169c82c3b2bfd69` passed Cloudflare build
+152171641756. Both layouts appeared on the public domain. Chrome and
+WebKit passed 240 layout checks after the release propagated. The host
+initially returned entire MP4s when Chrome requested part of a video,
+so skipping ahead could restart playback.
+
+The playback fix is `bd46053eadf1651342d5e092dc976ffe0ba6c44b`.
+Only the three exact video paths in `wrangler.jsonc` need this handling.
+`worker/video.mjs` streams the requested bytes. When replacing a film,
+update its byte count there and check the route if the filename changes.
+The static asset binding can omit the length. The tests compare the table
+to the MP4s. All 170 tests passed. The local Worker returned HTTP 206
+and matching bytes at the start, middle and end of every movie. Chrome
+and WebKit could seek, resume and finish. Repeat these checks against the
+public origin after deployment and retain the separate release receipt.
+
 **December 14 release.** Both layouts share the same site at
 https://taylorintelligence.ai/. The reviewed site source is
 `699c894be85e106021972848e19420dda216e9bf`. The accompanying documentation
@@ -17,7 +34,8 @@ commit adds this handoff. Production follows the existing
 `codex/automotive-positioning-20261111` branch (PR 24). It can deploy without
 merging to main. The previous production source was
 `10b721caf4acd68c2bf504f03a082ad359c59015`. For recovery review a targeted
-revert of the site source commit and preserve later changes.
+revert of the relevant commits and preserve later changes. Revert the
+video routing together with the site if removing these three movies.
 
 The current audience is manufacturers and wholesale distributors. This
 supersedes older automotive and formulation-only positioning in the setup
