@@ -8,6 +8,31 @@ setup or deployment state changes. Explain commands and results plainly.
 
 ## Current status
 
+### December 14 — homepage guarantee and visible mobile credentials
+
+The site update is `bed7be253fad51bb7ee22f25c49743df22a2c7a0`.
+It follows the verified `ebd4820d79ccc7e97d9a1eb225c45b4b87b21c41` release.
+Both layouts link the one-point offer directly to /distribution/#guarantee
+from the opening. This refers to one percentage point of gross margin for
+distributors within 60 days. The measurement rules are unchanged. Desktop
+keeps its two course cards with a shorter introduction beside them.
+
+The new course link in index.html shows the AWS and IBM marks beneath the
+mobile wave. The link opens #credentials, where both records and the Claude
+Academy course are available. These are individual course credentials.
+The two images reuse the existing assets and mobile logo filters. The
+opening fits 342 × 726 with 170 px for the wave. Allow a short scroll on
+the smallest screens. The compact directory, video choices and video
+delivery code are unchanged.
+
+Edit automotive.css, regenerate with node scripts/minify-assets.mjs and
+run node --test tests/*.test.mjs. Local checks passed for 172 tests and
+240 viewport samples. Chrome and WebKit verified both logo taps, issuer
+destinations, the guarantee anchor, desktop placement and video playback.
+Check the separate release receipt for production verification. To undo
+only this update review a targeted revert of the site update above.
+Preserve the earlier video delivery fix.
+
 ### December 14 — manufacturers, distributors and a new phone layout
 
 **Live verification and video controls, December 14.** The first release
