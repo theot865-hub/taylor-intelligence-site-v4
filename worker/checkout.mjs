@@ -4,6 +4,7 @@
 // The company price must be a one-time CAD 1,200 price; employee price CAD 100.
 // Capacity is not enforced here: 99 is only the technical purchase cap.
 import { handleAIIntensiveLeads } from "./ai-intensive-leads.mjs";
+import { videoResponse, videoSizes } from "./video.mjs";
 const SITE_ORIGIN = "https://taylorintelligence.ai";
 const OFFER = "ti-company-ai-intensive-v2";
 // Read-back only: existing CAD 2,000 purchases retain their original amount.
@@ -280,7 +281,12 @@ export function createWorker(fetchStripe = fetch) {
         return json({ error: "The AI Intensive has ended. New bookings and payments are closed.", retired: true }, 410);
       }
       if (path === "/api/ai-intensive" || path.startsWith("/api/ai-intensive/")) return handleAIIntensiveLeads(request, env);
-      if (!path.startsWith("/api/checkout")) return env.ASSETS.fetch(request);
+      if (!path.startsWith("/api/checkout")) {
+        if ((request.method === "GET" || request.method === "HEAD") && videoSizes.has(path)) {
+          return videoResponse(request, env.ASSETS, videoSizes.get(path));
+        }
+        return env.ASSETS.fetch(request);
+      }
       try {
         if (path === "/api/checkout/status" && request.method === "GET") {
           checkSameOrigin(request, env, false);
