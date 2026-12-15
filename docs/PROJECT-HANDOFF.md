@@ -1,12 +1,131 @@
 # Taylor Intelligence site — project handoff
 
-Updated: December 11, 2026 (America/Vancouver)
+Updated: December 14, 2026 (America/Vancouver)
 
 This is the starting point for Theo or another AI. Theo is new to coding and
 should not need to remember the setup. Keep this file current when the code,
 setup or deployment state changes. Explain commands and results plainly.
 
 ## Current status
+
+### December 14 — manufacturers, distributors and a new phone layout
+
+**December 14 release.** Both layouts share the same site at
+https://taylorintelligence.ai/. The reviewed site source is
+`699c894be85e106021972848e19420dda216e9bf`. The accompanying documentation
+commit adds this handoff. Production follows the existing
+`codex/automotive-positioning-20261111` branch (PR 24). It can deploy without
+merging to main. The previous production source was
+`10b721caf4acd68c2bf504f03a082ad359c59015`. For recovery review a targeted
+revert of the site source commit and preserve later changes.
+
+The current audience is manufacturers and wholesale distributors. This
+supersedes older automotive and formulation-only positioning in the setup
+notes. Keep the desktop geometry, dark mobile layout, small Route 6 cover,
+asymmetric wave, animated birds and expandable Past clients button.
+
+**Short mobile home, December 14.** At up to 1100 CSS pixels the homepage
+now ends in a compact directory. The title, demo and buttons use more
+vertical space. At the marked 342 × 781 viewer size the embedded site is
+726 px tall. The hero fills that height and the footer adds 344 px. The
+wave has 179 px of its own. The two artwork links use warehouse.svg and
+factory.svg in assets/services. The rest of the links sit in three rows.
+
+- In automotive.css, fragment targets show the existing content on demand.
+  What we do opens /#software, Our team opens /#studio with the credentials
+  underneath, Credentials opens /#credentials directly and the workflow
+  button opens /#start. The contact form, direct links and booking URL
+  remain accessible. The Home link restores the opening. Other pages and
+  the desktop sections keep their original layout. An older browser without
+  CSS :has support falls back to showing the sections in the document.
+- Home uses one button (#film) and one native dialog (#film-player). The
+  small map thumbnail is unchanged. At launch, the compact player selects
+  the 80-second AgAAS-Mobile-09-720p.mp4 portrait edit at 720 × 1280 and
+  30 fps (21.89 MB), copied directly into media/video/agaas-09-mobile.mp4.
+  The portrait poster comes from 65.15 seconds of the mobile 4K master.
+  Desktop uses the existing cut 08 at 1920 × 1080 and 60 fps (22.91 MB).
+  Both use the electronic score. Keep the two master films outside the site.
+- green.js chooses the matching framing at launch. Resizing while the film
+  plays leaves it running. Reopening across the breakpoint selects the new
+  format. Closing on the same device preserves the time. Both files use
+  preload="none". The local viewer streams from the loopback server.
+  The standalone HTML contains both cuts for offline review.
+
+- `mobile.css` defines the dark background, text, subtle borders, field and
+  button colours at widths up to 1100px. The same palette applies to the
+  retained noindex agency pages. The demo keeps its existing dark console.
+  `automotive.css` covers the homepage wave fade, monochrome client and course
+  marks, credential arrows and the distributor offer. White buttons mark
+  primary actions. The offline viewer also uses dark controls in mobile mode.
+  Existing logo assets and course verification destinations are unchanged.
+
+- At 1100 CSS pixels and below the home page has a dark, flat header and
+  opening, solid type and one workflow link. The dot field is drawn on its own
+  canvas in `terrain.js`. It settles within four seconds or starts still for
+  reduced motion. It now dips on the left and rises to a higher ridge on
+  the right. The desktop landscape initializes only at wide widths.
+- A small sky canvas above the mobile headline uses the same wing shape as
+  desktop. It continues flying after the wave settles and stops when off
+  screen, paused from the footer or hidden. Reduced motion shows a still.
+- The Past clients button under the workflow link opens the original seven
+  logos in place. `green.js` derives its miniature logos from that grid.
+  Keep the source images and their alt text in `#clients`.
+- At phone and tablet widths, `green.js` moves `#credentials` below the two
+  bios in Our team. The footer also links directly to all three courses. AWS and IBM rows
+  reuse the corresponding footer verification addresses via `data-issuer`.
+  The Claude Academy link moves from Theo’s bio. The titles belong to Theo.
+  Direct link `/#credentials`. The offline viewer can also start at this
+  section when opened with `#credentials`. External links are disabled only
+  in that viewer. A wider window restores the original desktop placements.
+- The illustrated service cards switch to simpler text and links.
+  Check `automotive.css` for the home page and `mobile.css` for the
+  shared menu, type, forms and footer. Desktop keeps the curved panels,
+  visible clients, course titles and both workflow illustrations.
+- Home, Distributors (`/distribution/`), Manufacturers
+  (`/software/overview/`) and Principles share the revised headings, menu
+  and footer structure at both sizes. Both layouts use the same December 14
+  copy. The two paused offers are absent from the
+  homepage source and remain on their own noindex routes. Retain the existing
+  company redirects, form handling and private portfolio boundaries.
+- The distributor page uses the supplied 114-second MP4 and poster. The
+  interactive walkthrough at `/distribution/demo/` uses the shared fonts,
+  mobile captions and a summary for reduced motion. The data is fictional.
+
+**Offering.** The published wording specifies one percentage point of gross
+margin in 60 days. The distributor page describes agreeing the scope,
+baseline, measurement method and fee in writing before work begins.
+
+**Local review.** Serve the site root on loopback with HTTP byte-range
+support to check video seeking. The separate preview's page picker and
+disabled external actions are review tools only. Leave forms unsubmitted
+during checks. After edits regenerate minified files and their manifest
+with `node scripts/minify-assets.mjs`.
+
+**Checks on December 14.** 165 tests passed with
+`node --test tests/*.test.mjs`. Chrome and Playwright WebKit covered six
+routes at 20 sizes between 320 and 1440 pixels (240 layouts), along with
+menu taps, keyboard, direct links, proof, video, demo controls and rotation.
+A separate 60 checks across six pages at five compact widths in both
+engines tested solid text/background contrast, dark surfaces and field focus
+indicators. These automated samples do not cover text inside images or video.
+Desktop opening geometry matched the previous version in Chrome at 1101
+and 1440 px. Both video files decoded fully. Directory links, returning
+home, form state and portrait/wide source changes were checked in both engines.
+The film tests cover launch, pause, reopening, seeking, ending and return
+to the same layout in Chrome and WebKit.
+Checked course placement, link destinations, full-row hit areas and the
+direct anchor. No requests to the external issuers were needed. At the marked 342 × 781 viewer
+size, both engines passed flight, wave settling, footer pause, reduced
+motion, button activation and all seven logo checks.
+The service menus now use the same five links as Home. Both engines passed
+the standalone viewer checks. No physical phone test or live delivery test.
+
+**Release verification.** Check the Cloudflare Workers Builds result
+for the exact release head and compare the public HTML, minified assets,
+posters and videos against the release files. Check byte ranges and actual
+playback on both sides of the breakpoint. The separate release receipt
+records the build and domain verification. A local test or Git push alone
+does not establish what the domain serves.
 
 ### December 11 — SEO audit fixes (minified assets, metadata, sitemap)
 
