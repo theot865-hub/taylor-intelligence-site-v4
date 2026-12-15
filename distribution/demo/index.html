@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributor operations demo | Taylor Intelligence</title>
+<meta name="description" content="A two-minute walkthrough of AI agents running quoting, pricing, order entry and margin recovery for a wholesale distributor. Illustrative demo with fictional data.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/distribution/demo/demo.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to demo controls</a>
+<div id="viewport" aria-hidden="true"><div id="stage"></div></div>
+
+<div id="controls" role="group" aria-label="Demo controls">
+  <button id="bPlay" type="button" aria-label="Pause">Pause</button>
+  <button id="bReplay" type="button">Replay</button>
+  <div id="chapters" role="group" aria-label="Chapters"></div>
+  <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Demo position">
+  <span id="time" aria-hidden="true">0:00</span>
+</div>
+
+<div id="mnote">
+  <p id="mTitle"></p>
+  <p id="mCap" aria-live="off"></p>
+  <p class="mhint">Turn your phone sideways or pinch to zoom for a closer view.</p>
+  <p class="mlabel">In this chapter</p>
+  <p id="mSum"></p>
+</div>
+
+<section id="static" hidden>
+  <h1>What AI agents do for a wholesale distributor</h1>
+  <p class="lede">Illustrative walkthrough with fictional data. Motion is reduced on your device, so here is the summary.</p>
+  <ol id="staticList"></ol>
+  <p class="offer">If we can’t lift your margin by one point in 60 days, you don’t pay.</p>
+  <p><a href="/">Taylor Intelligence</a> · taylorintelligence.ai</p>
+  <button id="bAnyway" type="button">Play the animated demo</button>
+</section>
+<noscript><p style="padding:24px;color:#fff">This demo needs JavaScript. Taylor Intelligence builds AI agents for wholesale distributors: taylorintelligence.ai</p></noscript>
+<script src="/distribution/demo/demo.js" defer></script>
+</body>
+</html>

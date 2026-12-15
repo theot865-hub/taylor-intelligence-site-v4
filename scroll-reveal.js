@@ -1,7 +1,7 @@
 /* Homepage motion: native scrolling, no scroll handler, content always visible by default. */
 (() => {
   const panel = document.querySelector('main.panel#main-content');
-  if (!panel?.querySelector(':scope > #websites .website-gallery') ||
+  if (!panel?.querySelector(':scope > #software') ||
       !('IntersectionObserver' in window) || !window.matchMedia) return;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -22,14 +22,11 @@
     });
   };
 
-  // Headings lead; small descriptions follow. Neither the hero nor client marks animate.
-  mark('.green-heading > div, #studio > h2', 'heading');
-  mark('.green-heading > p', 'copy', 70);
-  mark('.website-gallery .work-card', 'card');
-  mark('.marketing-grid > .service-card, .software-grid > .service-card', 'card');
-  mark('.website-offer, .marketing-quote', 'quiet');
-  mark('.education-image', 'media');
-  mark('.education-copy', 'copy');
+  // Content above the fold stays still.
+  mark('#software .green-heading > div, #studio > h2', 'heading');
+  mark('#software .green-heading > p', 'copy', 70);
+  mark('#software .service-card', 'card');
+  mark('#software .software-quote', 'quiet');
   mark('#studio > .team-intro', 'copy', 60);
   mark('.team-members > .team-member', 'quiet');
 
@@ -40,7 +37,7 @@
   };
 
   const staggerRows = () => {
-    panel.querySelectorAll('.work-grid, .marketing-grid, .software-grid, .team-members').forEach(grid => {
+    panel.querySelectorAll('.software-grid, .team-members').forEach(grid => {
       let rowTop = -Infinity;
       let column = 0;
       [...grid.children].forEach(element => {
@@ -108,10 +105,5 @@
   // Terrain owns this control; read its updated state after all click handlers run.
   motionToggle?.addEventListener('click', () => queueMicrotask(connect));
   window.addEventListener('pageshow', event => { if (event.persisted) connect(); });
-
-  // Opened portfolio details inherit the same measured, row-specific stagger.
-  panel.querySelectorAll('.more-websites').forEach(details => {
-    details.addEventListener('toggle', () => { if (details.open) staggerRows(); });
-  });
   connect();
 })();

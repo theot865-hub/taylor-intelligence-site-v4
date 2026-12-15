@@ -26,11 +26,12 @@ test('privacy correction preserves the current offer, client logo and other port
   const home = read('index.html');
   const headline = home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1];
   assert.equal(headline?.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(),
-    'Operational AI for formulation and manufacturing');
-  assert.match(home, /<section[^>]+id="websites"[^>]+hidden>/);
+    'Operational AI for manufacturers and distributors');
+  // December 14: the paused shop-website and marketing sections left the homepage source; the work stays on /websites/.
+  assert.doesNotMatch(home, /id="websites"/);
   assert.match(home, /src="\/ai-intensive\/logos\/big-o-tires\.png" alt="Big O Tires"/);
   assert.match(read('websites/index.html'), /name="robots" content="noindex, nofollow"/);
-  for (const path of ['index.html', 'websites/index.html']) {
+  for (const path of ['websites/index.html']) {
     for (const url of ['https://www.tirexcanada.com/', 'https://sdconcrete.com/', 'https://szolyd.com/', 'https://knot-normal.com/']) {
       assert.ok(read(path).includes(`href="${url}"`), `${path}: preserve ${url}`);
     }

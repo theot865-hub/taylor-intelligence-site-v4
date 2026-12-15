@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 116" fill="none">
+  <defs>
+    <pattern id="grid" width="22" height="7.7" patternUnits="userSpaceOnUse">
+      <path d="M0 0 22 7.7M22 0 0 7.7" stroke="#777d88" stroke-width=".5"/>
+    </pattern>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="floor"><ellipse cx="100" cy="77" rx="104" ry="39" fill="url(#fade)"/></mask>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#53565b"/><stop offset="1" stop-color="#16171b"/></linearGradient>
+    <linearGradient id="steel"><stop stop-color="#25272a"/><stop offset=".33" stop-color="#878c95"/><stop offset="1" stop-color="#17181a"/></linearGradient>
+    <linearGradient id="roof" x1="0" y1=".1" x2=".9" y2=".8"><stop stop-color="#22242a"/><stop offset="1" stop-color="#777b80"/></linearGradient>
+    <g id="stack" stroke="#b9bdc3" stroke-width=".9">
+      <path d="M-5 0 -7 51q7 4 14 0L5 0Z" fill="url(#steel)"/>
+      <ellipse rx="5" ry="1.8" fill="#18191d"/>
+      <path d="M-5.3 7q5.3 3 10.6 0M-5.5 11q5.5 3 11 0M-6 25q6 3 12 0" stroke="#f5f6fa" stroke-width="1.4"/>
+    </g>
+    <g id="hall" stroke="#b2b7c0" stroke-width=".95">
+      <path d="M0 0 26 6 94-17.8 68-23.8Z" fill="url(#roof)"/>
+      <path d="M0 0 68-23.8v15L0 15Z" fill="#35383d"/>
+      <path d="M1 2 67-21M1 10 67-13" stroke="#e6e9ee"/>
+      <path d="m8-.5 0 8m9-11v8m9-11v8m9-11v8m9-11v8m9-11v8m9-11v8"/>
+    </g>
+    <g id="silo" stroke="#bfc2ca" stroke-width=".9">
+      <path d="M-8 0v22Q0 29 8 22V0" fill="url(#steel)"/>
+      <ellipse rx="8" ry="3" fill="#777c81"/>
+      <path d="M-8 4q8 6 16 0M-8 19q8 6 16 0"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" mask="url(#floor)" d="M0 35h200v81H0z"/>
+  <g stroke-linejoin="round">
+    <use href="#stack" x="135" y="6"/><use href="#stack" x="154" y="14"/>
+    <path d="M23 50 92 26l88 30-69 24z" fill="#31343a" stroke="#b8bdc4"/>
+    <path d="M111 79.8 180 55.65V81l-69 24Z" fill="url(#wall)" stroke="#c1c4cd"/>
+    <path d="M23 49 111 79.8v25L23 74Z" fill="#27292e" stroke="#b2b7c0"/>
+    <g transform="translate(24 39)">
+      <use href="#hall" x="52" y="18.2"/>
+      <use href="#hall" x="26" y="9.1"/>
+      <use href="#hall"/>
+    </g>
+    <g transform="matrix(1 .35 0 1 23 39)" stroke="#c1c5ca">
+      <path d="M1 0 27 14V0l26 14V0l26 14v21H1Z" fill="#45484e"/>
+      <path d="M1 0 27 14V0l26 14V0l26 14" stroke="white" stroke-width="1.45"/>
+      <path fill="#1a1b1f" d="M5 18h68v7H5z"/>
+      <path d="M10 18v7m6-7v7m6-7v7m6-7v7m6-7v7m6-7v7m6-7v7m6-7v7m6-7v7m6-7v7m6-7v7M1 32h78" stroke-width=".8"/>
+    </g>
+    <g transform="matrix(1 -.35 0 1 111 79.8)" stroke="#adb1b8" stroke-width=".9">
+      <path d="M4 6h60v6H4z" fill="#62676c"/>
+      <path d="M11 6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6M1 3h67M6 25V14h12v11M7 17h10m-10 3h10m-10 3h10"/>
+    </g>
+    <use href="#silo" x="166" y="65"/><use href="#silo" x="147" y="72"/>
+    <path d="M147 70V59l19-7v11M166 52l-10-4" stroke="#e0e3e9" stroke-width="1.6"/>
+  </g>
+</svg>

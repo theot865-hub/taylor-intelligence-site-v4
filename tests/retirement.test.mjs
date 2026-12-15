@@ -93,7 +93,7 @@ test('agency pages remove Education while retaining automotive services and hist
   assert.match(archive, /The AI Intensive has ended/);
   assert.match(archive, /noindex, nofollow/);
   assert.doesNotMatch(archive, /<form\b|<iframe\b|tracking\.js|checkout\.js|booking\.js/);
-  assert.match(read('index.html'), /buy\.stripe\.com\/aFa14pa10ffO1LLgcdeIw01/, 'Website purchase remains separate');
+  assert.match(read('websites/index.html'), /buy\.stripe\.com\/aFa14pa10ffO1LLgcdeIw01/, 'Website purchase remains separate, on the paused websites page');
 });
 
 async function receiptFixture(query, result, fail = false) {

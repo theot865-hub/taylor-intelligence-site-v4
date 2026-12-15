@@ -147,3 +147,18 @@ body{--brand-dark:#202020;--brand-accent:#303030;--brand-accent-hover:#000;--bod
 @media(prefers-reduced-motion:reduce){.future-site>span{transition:none}.work-invitation a:hover .future-site>span{transform:rotate(-7deg)}}
 
 @media(min-width:1101px){.hero-title{left:calc(5.4% - 18px)}}
+
+/* Distributor page: demo recording, long three-line headline and guarantee terms. */
+.distribution-page .panel{padding-top:400px}
+.demo-lede{font-size:14px;line-height:1.8;color:#666;max-width:66ch;margin-top:14px}
+.demo-frame{background:#111;border:1px solid #deded8;aspect-ratio:16/9;overflow:hidden}
+.demo-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#111}
+.demo-note,.guarantee-terms{font-size:12px;line-height:1.7;color:#777;margin-top:14px}
+.demo-note a{color:#252525;text-underline-offset:4px}
+.guarantee-terms{margin-top:30px;max-width:70ch}
+.leak-grid .service-card h3{margin-top:0}
+.software-grid .service-card .section-page-link{margin-top:16px}
+#demo,#guarantee,#worth{scroll-margin-top:32vh}
+@media(max-width:1100px){.distribution-page .panel{padding:30px 26px}#demo,#guarantee,#worth{scroll-margin-top:85px}}
+@media(max-width:600px){.distribution-page .panel{padding:25px 20px}}
+@media(min-width:1101px){.distribution-page .page-title-straight{top:max(104px,11.5vh);font-size:clamp(38px,3.7vw,54px)}.distribution-page .page-intro{top:230px}}
