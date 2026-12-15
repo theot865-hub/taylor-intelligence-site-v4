@@ -8,6 +8,38 @@ setup or deployment state changes. Explain commands and results plainly.
 
 ## Current status
 
+### December 14 — graphite panels, mobile scrolling and portfolio cleanup
+
+The site change is `013843b3b08eccb3d994c9b1e009fc36f887c434`.
+The previous verified release is `6d78f809abfa4d056d72cf92435093b875584bec`.
+Both layouts ship together on codex/automotive-positioning-20261111
+via Cloudflare Workers Builds. Check the exact build and the separate
+release receipt before treating a revision as live. PR 24 can remain draft.
+
+- The six agency pages share agency-theme.css after mobile.css. On desktop,
+  --sheet and --rim set the charcoal and fine grey edge. The header path
+  and the outer mask retain their outlines as the panel scrolls. Keep
+  service introductions in the grid below the curve. Homepage type and
+  the two clickable personal course records live in automotive.css and green.js.
+- Mobile uses one document scroller. Avoid overflow-x hidden on body and
+  sudden height breakpoints. In a 390 px Chrome test the old 698 to 702 px
+  resize shifted the footer 40 px. The same change now moves it 4 px.
+  Mobile terrain pauses during scrolling and resumes after momentum settles.
+- /portfolio redirects to /websites/. That noindex page previously served
+  a price twice and a purchase link. It now shows four past projects and
+  a contact form. Keep price, care plan, sale FAQs, and checkout links off
+  public pages. The Stripe account, historical receipts and APIs are unchanged.
+  Earlier pricing notes below are historical. Crawlers may hold older copies.
+
+Run node scripts/minify-assets.mjs after shared asset edits, then
+node --test tests/*.test.mjs. Local verification passed 174 tests,
+240 responsive layouts, 156 desktop layouts, 108 palette checks, video
+playback and navigation. Chrome simulated touch swipes and mobile WebKit
+used programmatic scrolling. No physical handset or form submission.
+Recheck /websites/ and /portfolio on the live domain with redirects followed.
+For recovery review a targeted revert of the site change and preserve
+later work. Reverting the entire change would also bring back the offer.
+
 ### December 14 — homepage guarantee and visible mobile credentials
 
 The site update is `bed7be253fad51bb7ee22f25c49743df22a2c7a0`.
@@ -430,7 +462,7 @@ Cloudflare serves the files and runs a separate Worker for existing API routes.
 | File or directory | Purpose |
 | --- | --- |
 | `index.html` | Homepage sections, team, contact form and portfolio |
-| `websites/index.html` | Website services, portfolio, price and FAQs |
+| `websites/index.html` | Archived portfolio and contact form, no pricing |
 | `marketing/index.html` | Automotive marketing services |
 | `software/index.html` | Software as a Service and Agentic as a Service |
 | `principles/index.html` | Approach and principles |
