@@ -21,7 +21,7 @@
   },
   "automotive.css": {
     "minified": "automotive.min.css",
-    "sourceSha256": "a436d592ada21d3aef53a6f9fb496e5a1355219ac93ec62bc498618afa113946"
+    "sourceSha256": "25583e3bd1871053c872011a3021743cef21a5bc657114a0c267a9b9b57a261b"
   },
   "terrain.js": {
     "minified": "terrain.min.js",

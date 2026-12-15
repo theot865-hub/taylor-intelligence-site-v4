@@ -36,6 +36,24 @@ test('paused offers are absent from the homepage and proof is available once per
   assert.match(home, /<details data-section="clients">/);
 });
 
+test('the opening links the distributor promise to its measurement terms before the demo', () => {
+  const hero = html('/').match(/<header class="automotive-hero">([\s\S]*?)<button [^>]*id="film"/)[1];
+  const promise = hero.match(/<a class="hero-guarantee" href="\/distribution\/#guarantee">([\s\S]*?)<\/a>/)[1];
+  assert.equal(text(promise), 'Distributor guarantee We add 1 point to your gross margin in 60 days or you don’t pay.');
+  assert.match(html('/distribution/'), /id="guarantee"/);
+});
+
+test('both mobile issuer marks lead to the existing course records', () => {
+  const hero = html('/').match(/<div class="automotive-hero-copy">([\s\S]*?)<section class="course-credentials"/)[1];
+  const link = hero.match(/<a class="course-link" href="#credentials">([\s\S]*?)<\/a>/)[1];
+  assert.match(link, /Course credentials/);
+  for (const issuer of ['aws', 'ibm']) {
+    const path = '/assets/brands/' + issuer + '-course.png';
+    assert.ok(link.includes('src="' + path + '" alt="' + issuer.toUpperCase() + '"'));
+    assert.ok(statSync(file(path)).size > 0);
+  }
+});
+
 test('mobile course list uses the existing personal credentials without a disclosure', () => {
   const home = html('/');
   assert.doesNotMatch(home, /<details[^>]*data-section="credentials"/);
