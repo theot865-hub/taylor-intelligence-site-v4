@@ -797,6 +797,21 @@
   const peak = x => Math.exp(-x * x);
   let w, h, columns, sw, sh, frame, previous;
   let age = 0, visible = true, paused = false;
+  let scrolling = false, resumeTimer;
+  // Let native swipes and momentum finish before drawing more canvas frames.
+  function onScroll() {
+    if (!compact.matches || paused || motion.matches || (!visible && !scrolling)) return;
+    if (!scrolling) {
+      scrolling = true;
+      cancelAnimationFrame(frame);
+    }
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      scrolling = false;
+      if (visible) sync();
+    }, 140);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
 
   function drawField(phase) {
     ctx.clearRect(0, 0, w, h);
@@ -875,7 +890,7 @@
     if (!sw || !w || document.hidden) return;
     drawSky(motion.matches ? 0 : age);
     drawField(motion.matches ? 0 : -.65 * Math.max(0, 1 - age / 4) ** 2);
-    if (!motion.matches && !paused && visible) {
+    if (!motion.matches && !paused && visible && !scrolling) {
       previous = performance.now();
       frame = requestAnimationFrame(tick);
     }
@@ -903,7 +918,8 @@
   layout.observe(sky);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    sync();
+    if (visible) sync();
+    else cancelAnimationFrame(frame);
   }).observe(sky);
   motion.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);

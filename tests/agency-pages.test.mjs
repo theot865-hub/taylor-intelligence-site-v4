@@ -7,6 +7,18 @@ const html = route => readFileSync(file(route + 'index.html'), 'utf8');
 const text = s => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const routes = ['/', '/distribution/', '/software/overview/', '/principles/'];
 
+test('all agency pages load the shared dark theme and controllable desktop wave', () => {
+  for (const route of [...routes, '/websites/', '/marketing/']) {
+    const page = html(route);
+    assert.match(page, /href="\/mobile\.min\.css[^"]*"[\s\S]*href="\/agency-theme\.min\.css/, route);
+    for (const id of ['terrain-gl', 'terrain-bg']) {
+      assert.equal(page.split('id="' + id + '"').length, 2, route);
+    }
+    assert.match(page, /src="\/terrain\.min\.js/, route);
+    assert.match(page, /<button class="terrain-toggle"/, route);
+  }
+});
+
 test('the four agency pages share one menu, audiences and contact destinations', () => {
   const sitemap = readFileSync(file('/sitemap.xml'), 'utf8');
   for (const route of routes) {

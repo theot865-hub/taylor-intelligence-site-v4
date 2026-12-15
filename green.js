@@ -48,11 +48,11 @@
     const moveAcademy = relocate(document.querySelector('.academy-link a'), academy);
 
     // Reuse the course titles and the footer's matching verification URLs.
-    const courses = [...credentials.querySelectorAll('li[data-issuer]')].map(row => {
+    credentials.querySelectorAll('li[data-issuer]').forEach(row => {
       const title = row.querySelector('h2');
       const link = document.querySelector(`.credential-verification [data-issuer="${row.dataset.issuer}"]`).cloneNode();
       link.textContent = title.textContent;
-      return () => compact.matches ? title.replaceWith(link) : link.replaceWith(title);
+      title.replaceWith(link);
     });
 
     const revealTarget = () => {
@@ -82,7 +82,6 @@
       moveCourses();
       moveAcademy();
       academy.hidden = !compact.matches;
-      courses.forEach(placeTitle => placeTitle());
       revealTarget();
     };
     compact.addEventListener('change', placeBackground);

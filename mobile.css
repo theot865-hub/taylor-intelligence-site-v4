@@ -1,22 +1,10 @@
-/* Agency pages: a deliberate small-screen layout. Desktop remains unchanged. */
+/* Compact layout. Both layouts share the colours in agency-theme.css. */
 .mobile-only { display:none; }
 @media (max-width:1100px) {
-  :root {
-    color-scheme:dark;
-    --ink:#0c0c0d;
-    --surface:#18181a;
-    --line:#323235;
-    --paper:#f7f7f5;
-    --copy:#c0c0c2;
-    --quiet:#aaaab0;
-    background:var(--ink);
-  }
-  body {
-    --gutter:clamp(20px,6.3vw,54px);--bar:68px;
-    --brand-dark:var(--paper);--brand-accent:var(--paper);--brand-accent-hover:#dedee0;
-    --body-text:var(--copy);--muted-text:var(--quiet);
-    background:var(--ink);color:var(--copy);
-  }
+  /* Clip horizontal overflow without turning the body into a second scroller. */
+  html,body { overflow-x:clip; }
+  .scroll-area { scroll-behavior:auto; }
+  body { --gutter:clamp(20px,6.3vw,54px);--bar:68px; }
   .panel,.home-closing { background:var(--ink);color:var(--copy); }
   .hero-spacer,.hero-video-bg { display:none; }
   .mobile-only { display:block; }
@@ -190,57 +178,4 @@
 @media (max-width:1100px) and (max-height:480px) {
   body { --bar:54px; }
   .top-nav>a,.top-nav .nav-disclosure summary { min-height:48px; }
-}
-
-/* Keep every agency route on the same palette as the phone opening. */
-@media (max-width:1100px) {
-  .panel :is(.page-title,h2,h3,.scope-list strong,.service-faq summary,.offer-price),
-  .panel .studio-contact :is(.green-about h2,.team-member h3,.start h2),
-  .panel :is(.green-link,.section-page-link,.demo-note a,.start label,.start .direct a),
-  .panel .studio-contact .start .direct a { color:var(--paper); }
-  .panel :is(.detail-section,.detail-grid p,.agent-explainer p,.scope-list span,
-    .detail-call p,.marketing-quote p,.workflow-steps p,.service-faq p,.name-story p,
-    .offer-recurring,.green-footer,.team-intro,.team-member p,.start .lede,
-    .start .direct,.work-caption p,.offer-small,.offer-price span),
-  .panel .studio-contact :is(.team-member p,.team-intro,.start .lede),
-  #website-offer .website-offer-intro>p { color:var(--copy); }
-  .panel :is(.name-source,.detail-number,.green-eyebrow,.principle>span),
-  .panel .work-card .work-status,
-  .panel .green-footer :is(.footer-bottom,.terrain-toggle,.credential-verification) { color:var(--quiet); }
-  .panel .green-footer .footer-name { color:var(--paper)!important; }
-  .panel .green-footer :is(a,button):hover { color:white; }
-  .panel :is(.service-section,.green-work,.studio-contact,.start,.green-footer,
-    .footer-bottom,.detail-section,.detail-grid article,.principle,.name-story,
-    .scope-list p,.service-faq details,.demo-frame,.credential-verification,
-    .service-card img,.workflow-steps li,.work-image,.website-care) { border-color:var(--line); }
-  .panel .studio-contact .start,.panel .home-closing>.green-footer { border-color:var(--line); }
-  .panel .website-gallery .more-websites summary:hover .expand-mark { background:var(--line); }
-  .panel :is(.marketing-quote,.detail-call,.offer-panel,.platform-art,.work-image,
-    .workflow-steps li,.start .form-note) {
-    background:var(--surface);border-color:var(--line);color:var(--paper);
-  }
-  .panel .work-image.future-site span,.panel .form-note a { color:var(--paper); }
-  .panel .start :is(input[type="text"],input[type="email"],textarea) {
-    background:var(--surface);border-color:#727278;color:var(--paper);
-    caret-color:white;
-  }
-  .panel .start :is(input,textarea)::placeholder { color:var(--quiet);opacity:1; }
-  .panel .start :is(input,textarea):focus { outline:2px solid var(--paper);outline-offset:2px; }
-  .panel .start :is(input,textarea):autofill {
-    -webkit-text-fill-color:var(--paper);box-shadow:inset 0 0 0 1000px var(--surface);
-  }
-  .panel .purchase-button,.panel .start .submit,.skip-link,.panel .work-visit {
-    background:var(--paper);border-color:var(--paper);color:var(--ink);border-radius:4px;
-  }
-  .panel .purchase-button:hover,.panel .start .submit:hover {
-    background:var(--brand-accent-hover);border-color:var(--brand-accent-hover);box-shadow:none;
-  }
-  .panel :is(a,button,summary):focus-visible,.top-nav summary:focus-visible {
-    outline:2px solid white;outline-offset:4px;
-  }
-  .top-nav .nav-dropdown { background:var(--surface);border-color:var(--line); }
-  .top-nav .nav-dropdown a { color:var(--paper); }
-  .top-nav .nav-dropdown a:is(:hover,:focus-visible) { background:#29292c;color:white; }
-  .top-nav .dropdown-note { color:var(--quiet); }
-  .panel ::selection { background:#e0e0e4;color:var(--ink); }
 }

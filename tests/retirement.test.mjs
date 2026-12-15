@@ -93,7 +93,16 @@ test('agency pages remove Education while retaining automotive services and hist
   assert.match(archive, /The AI Intensive has ended/);
   assert.match(archive, /noindex, nofollow/);
   assert.doesNotMatch(archive, /<form\b|<iframe\b|tracking\.js|checkout\.js|booking\.js/);
-  assert.match(read('websites/index.html'), /buy\.stripe\.com\/aFa14pa10ffO1LLgcdeIw01/, 'Website purchase remains separate, on the paused websites page');
+});
+
+test('the archived portfolio and agency pages contain no website offer or checkout link', () => {
+  const portfolio = read('websites/index.html');
+  assert.match(portfolio, /name="robots" content="noindex, nofollow"/);
+  assert.doesNotMatch(read('sitemap.xml'), /\/websites\/|\/portfolio\b/);
+  for (const path of ['', 'websites/', 'marketing/', 'distribution/', 'software/overview/', 'principles/']) {
+    const html = read(path + 'index.html');
+    assert.doesNotMatch(html, /\$\s*1,?500|buy\.stripe\.com|website-offer|Purchase now/i, path);
+  }
 });
 
 async function receiptFixture(query, result, fail = false) {
