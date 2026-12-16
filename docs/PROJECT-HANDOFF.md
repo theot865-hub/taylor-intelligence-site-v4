@@ -1,12 +1,43 @@
 # Taylor Intelligence site — project handoff
 
-Updated: December 14, 2026 (America/Vancouver)
+Updated: December 15, 2026 (America/Vancouver)
 
 This is the starting point for Theo or another AI. Theo is new to coding and
 should not need to remember the setup. Keep this file current when the code,
 setup or deployment state changes. Explain commands and results plainly.
 
 ## Current status
+
+### December 15 — approved desktop design
+
+Theo approved the desktop comparison and requested publication with mobile
+unchanged. The site change is `ebcda65f842398137d2f1441a8408070dad2ebfc`.
+The previous verified release is `ff77cf0791d900f477a31817cf859bdf9653a4f0`.
+The production branch remains codex/automotive-positioning-20261111. A push
+can deploy before draft PR 24 is merged. Verify the exact Workers build and
+public files before treating the release as live. The separate release receipt
+records those results. For rollback review a targeted revert of the site
+change, preserving any subsequent edits.
+
+- Update the desktop palette, outlines and wave tint in agency-theme.css.
+  In automotive.css one button uses the Route 6 poster alongside the
+  headline. The two linked personal course marks sit underneath, with
+  orange for AWS and blue for IBM. The 1100 px compact layout is unchanged.
+- The six agency pages reference the new cached CSS version. No video
+  files, playback logic, forms, offer details or course URLs changed.
+  After CSS edits run `node scripts/minify-assets.mjs`, then
+  `node --test tests/*.test.mjs`.
+- Local checks passed for 174 tests, 240 desktop layout samples and 108
+  palette checks. Eight mobile and tablet captures matched the prior CSS
+  in Chrome and WebKit. The comparison viewer starts on After and allows
+  switching to Before. Only this private viewer disables forms and external
+  links. Before release, Chrome and WebKit also matched the active mobile
+  CSS and screenshots in 22 comparisons across the six pages. A moving
+  spinner inside the distributor video was excluded from pixel comparisons.
+  The paused video markup and geometry were checked separately.
+  No physical phone test, submission, audio or movie playback in this review.
+  For future automated media checks mute all players before starting them.
+  Earlier playback tests were audible through Theo’s headphones.
 
 ### December 14 — graphite panels, mobile scrolling and portfolio cleanup
 
