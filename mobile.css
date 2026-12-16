@@ -1,19 +1,90 @@
-/* Agency pages: a deliberate small-screen layout. Desktop remains unchanged. */
+/* Compact layout. Both layouts share the colours in agency-theme.css. */
+.mobile-only { display:none; }
 @media (max-width:1100px) {
-  .hero-video-bg { height:clamp(112px,18vw,170px); }
-  .hero-spacer { display:none; }
-  .panel,.service-page .panel { margin-top:-18px;border-radius:28px 28px 0 0;padding-top:30px; }
-  .m-nav-toggle { top:7px;right:12px;width:44px;height:44px;padding:10px; }
+  /* Clip horizontal overflow without turning the body into a second scroller. */
+  html,body { overflow-x:clip; }
+  .scroll-area { scroll-behavior:auto; }
+  body { --gutter:clamp(20px,6.3vw,54px);--bar:68px; }
+  .panel,.home-closing { background:var(--ink);color:var(--copy); }
+  .hero-spacer,.hero-video-bg { display:none; }
+  .mobile-only { display:block; }
+  .panel,.service-page .panel { padding:var(--bar) var(--gutter) 30px; }
+  .topbar-wrap { height:var(--bar);box-shadow:none;background:var(--ink); }
+  .brand-lockup { height:var(--bar);left:calc(var(--gutter) - 4px);gap:8px;color:#fff; }
+  .brand-lockup .word { font:600 16px/1.25 Manrope,Arial,sans-serif;letter-spacing:-.04em; }
+  .m-nav-toggle { top:calc(var(--bar) / 2 - 22px);right:calc(var(--gutter) - 10px);width:44px;height:44px;padding:10px;gap:6px; }
+  .m-nav-toggle span { height:2px;background:white;border-radius:0; }
+  .m-nav-toggle span:nth-child(2) { display:none; }
+  .m-nav-toggle.is-open span:first-child { transform:translateY(4px) rotate(45deg); }
+  .m-nav-toggle.is-open span:last-child { transform:translateY(-4px) rotate(-45deg); }
+  .top-nav {
+    top:var(--bar);max-height:calc(100dvh - var(--bar));
+    background:var(--ink);padding:0 var(--gutter) 16px;overscroll-behavior:contain;
+    transition-property:opacity,transform;
+  }
+  .top-nav>a,.top-nav .nav-disclosure summary {
+    display:flex;justify-content:space-between;align-items:center;
+    min-height:58px;padding:10px 0;border-top:1px solid #ffffff26;
+    font:500 19px/1.35 Manrope,Arial,sans-serif;letter-spacing:-.025em;color:white;
+  }
+  .top-nav a:hover,.top-nav a:focus-visible { color:#ccc; }
+  .top-nav a[aria-current] { color:#aaa; }
+  .top-nav .nav-disclosure[open] summary { background:none;border-inline:0; }
+  .top-nav .nav-contact { text-decoration:none; }
+  .top-nav .nav-contact::after { content:"↘" / ""; }
+  .brand-lockup:focus-visible,.m-nav-toggle:focus-visible,.top-nav a:focus-visible { outline:2px solid white;outline-offset:0; }
+  .top-nav.m-open ~ .scroll-shadow::after {
+    content:"";position:fixed;inset:var(--bar) 0 0;z-index:5;
+    background:#0b0b0b60;touch-action:none;
+  }
+  .panel,.panel [id],.panel details,.panel :is(input,textarea,button) { scroll-margin-top:calc(var(--bar) + 16px); }
+  .panel .page-hero { padding-block:clamp(34px,6svh,60px) 36px; }
+  .panel .page-kicker { color:var(--quiet); margin-bottom:16px;font-size:14px; }
+  .panel .page-title-straight {
+    margin:0 0 20px;font:600 clamp(36px,11vw,70px)/1.07 Manrope,Arial,sans-serif;
+    letter-spacing:-.055em;
+  }
+  .panel .page-title-long { font-size:clamp(28px,9.2vw,61px); }
+  .panel .page-title-straight>span+span { margin-top:0; }
+  .panel .page-intro { margin:0; color:var(--copy); font-size:16px;line-height:1.6; }
+  .panel .page-intro .green-link { gap:12px;margin-top:6px; }
+  .panel .page-intro .green-link::before { content:"↓" / "";font-size:18px; }
+  .panel .page-intro .green-link::after { transform:none; }
+  .panel .green-heading h2,.panel .studio-contact .green-about h2,.panel .start h2 {
+    font:600 clamp(28px,8.4vw,45px)/1.12 Manrope,Arial,sans-serif;letter-spacing:-.055em;
+    text-wrap:balance;
+  }
+  .panel .demo-lede,.panel .demo-note,.panel .guarantee-terms { color:var(--copy);font-size:15px;line-height:1.6; }
+  .demo-note a { display:flex;width:max-content;align-items:center;min-height:44px; }
+  .home-closing { margin-inline:calc(-1 * var(--gutter)); }
+  .home-closing>.studio-contact,.home-closing>.green-footer { padding-inline:var(--gutter); }
+  .home-closing::before,.home-closing::after { display:none; }
+  .panel .start .submit { justify-content:center;align-items:center; }
+  .panel .start .direct { display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;font-size:0; }
+  .panel .start .direct a,.green-footer .credential-verification a {
+    display:inline-flex;align-items:center;min-height:44px;font-size:14px;
+  }
+  .panel .start .duration { white-space:nowrap; }
+  .green-footer .course-link { display:flex;align-items:center;min-height:44px;max-width:max-content;font-size:14px;color:inherit;text-underline-offset:4px; }
+  .green-footer .course-link + .credential-verification { display:none; }
+  .panel .team-member a { color:inherit;text-underline-offset:3px; }
+  .panel .team-member p+p { margin-top:12px; }
+  .panel .service-card p,.panel .principle p { color:var(--copy); }
+  .panel .software-grid .service-card h3 { line-height:1.2; }
+  .panel .service-card .service-note,.panel .principle .principle-practice { color:var(--quiet); }
+  .panel .start input,.panel .start textarea { font-size:16px; }
+  .panel .start .direct a { text-decoration:underline;text-underline-offset:4px; }
+  .footer-main .footer-links a { overflow-wrap:anywhere; }
   .top-nav .nav-dropdown a { min-height:48px;font-size:15px; }
-  .panel .page-intro { font-size:15px;line-height:1.7; }
-  .panel .green-heading>p { font-size:14px;line-height:1.7;max-width:38ch; }
+  .panel .green-heading>p { font-size:15px;line-height:1.7;max-width:38ch;color:var(--copy); }
+  .panel .green-heading h2,.panel .software-grid h3,.panel .detail-call h2 { text-wrap:balance; }
   .panel .service-card p,.panel .education-copy>p:not(.green-eyebrow),
   .panel .detail-grid p,.panel .agent-explainer p,.panel .workflow-steps p,
   .panel .service-faq p,.panel .detail-call p,.panel .principle p,
   .panel .name-story p,.panel .team-intro,.panel .team-member p,
   .panel .start .lede { font-size:15px;line-height:1.7; }
   .panel .service-card .service-note,.panel .service-card figcaption,
-  .panel .principle .principle-practice { font-size:12px;line-height:1.65; }
+  .panel .principle .principle-practice { font-size:14px;line-height:1.65; }
   .panel .green-link,.panel .section-page-link { min-height:44px;align-items:center;font-size:14px;padding-block:9px; }
   .panel .purchase-button { min-height:48px;font-size:14px;padding:13px 18px; }
   .panel .marketing-quote p { font-size:14px;line-height:1.7; }
@@ -34,7 +105,6 @@
   .panel .footer-links h2 { font-size:13px;margin-bottom:8px; }
   .panel .footer-links a { display:flex;align-items:center;min-height:44px;font-size:14px;line-height:1.5;padding-block:8px; }
   .panel .footer-bottom { font-size:12px; }
-  .panel .start .direct { font-size:14px;line-height:1.8; }
   .panel .start input[type="text"],.panel .start input[type="email"] { min-height:48px; }
   .panel .start textarea { min-height:128px; }
 }
@@ -46,35 +116,24 @@
 @media (max-width:800px) {
   .website-gallery .more-websites summary {
     width:100%;min-height:48px;margin-left:0;padding:8px 0;
-    justify-content:space-between;font-size:14px;border-block:1px solid #deded8;
+    justify-content:space-between;font-size:14px;border-block:1px solid var(--line);
   }
   .website-gallery .expand-mark { width:36px;height:36px; }
   .panel .studio-contact { gap:36px; }
   .panel .detail-grid,.panel .agent-explainer { grid-template-columns:1fr;gap:26px; }
   .panel .scope-list>p { grid-template-columns:1fr;gap:12px;padding-block:24px; }
-  .panel .software-grid { gap:34px; }
+  .panel .software-grid { gap:28px; }
+  .panel .green-heading { display:block; }
+  .panel .green-heading>p { margin-top:10px;max-width:none; }
 }
 
 @media (max-width:600px) {
-  .hero-video-bg { height:104px; }
-  .panel,.service-page .panel { padding-top:28px;border-radius:26px 26px 0 0; }
-  .hero-title { font-size:clamp(34px,10.6vw,48px);line-height:1.08;letter-spacing:-.045em;margin-bottom:28px; }
-  .hero-title.point-title>span { background-image:radial-gradient(circle,#171b19 1.35px,transparent 1.45px);background-size:3px 3px; }
-  .hero-title>span+span { margin-top:8px;font-size:1.04em; }
-  .page-title-straight { font-size:clamp(32px,10.3vw,46px);line-height:1.12;margin-bottom:22px; }
-  .page-title-long { font-size:clamp(26px,7.5vw,38px); }
-  .page-kicker { margin-bottom:14px;font-size:13px; }
-  .page-intro { margin-bottom:26px; }
-  .panel .green-heading h2 { font-size:30px;line-height:1.15; }
-  .panel .green-heading>p { margin-top:10px;max-width:none; }
+  .panel,.service-page .panel { padding-bottom:25px; }
   .panel .service-section,.panel .green-work { padding-block:34px; }
-  .client-proof + .green-work { margin-top:10px; }
-  .client-proof { padding-block:19px; }
-  .client-logos { gap:15px 18px; }
   .work-grid { gap:28px; }
   .panel .work-caption { padding-top:12px; }
   .website-offer.offer-panel { grid-template-columns:1fr;padding:22px;gap:18px; }
-  .website-offer .website-care { border-top:1px solid #dcdcd5;padding-top:16px; }
+  .website-offer .website-care { border-top:1px solid var(--line);padding-top:16px; }
   .website-offer .offer-price { font-size:32px; }
   .website-offer .offer-price>span { display:inline;font-size:12px;white-space:normal; }
   .website-offer>.purchase-button { justify-content:center;white-space:normal; }
@@ -83,7 +142,7 @@
   .marketing-grid .service-card>.platform-art,.marketing-grid .service-card>img { grid-column:1;grid-row:1 / span 2;width:88px;height:88px;aspect-ratio:1;object-fit:contain; }
   .marketing-grid .service-card h3 { grid-column:2;margin:0;font-size:18px;line-height:1.3; }
   .marketing-grid .service-card p { grid-column:2;max-width:none;font-size:14px;line-height:1.65; }
-  .panel .marketing-quote { gap:16px;padding:22px;margin-top:26px; }
+  .panel .marketing-quote { gap:16px;margin-top:26px; }
   .panel .marketing-quote h3 { font-size:23px; }
   .panel .education-copy h3 { font-size:28px;line-height:1.2; }
   .education-checkout { padding:24px 20px; }
@@ -99,9 +158,24 @@
   .education-logo-omen img { height:auto; }
   .panel .workflow-steps { grid-template-columns:1fr;gap:14px; }
   .panel .workflow-steps li { padding:22px; }
-  .panel .studio-contact .green-about h2,.panel .studio-contact .start h2 { font-size:29px; }
+  .panel .detail-grid,.panel .agent-explainer { gap:18px; }
+  .panel .detail-section { padding-block:32px; }
+  .panel .software-grid .service-card h3:first-child { margin-top:0; }
+  .panel .team-members { margin-top:24px; }
+  .panel .marketing-quote,.panel .detail-call { padding:22px 18px; }
+  .panel .detail-call .purchase-button { padding-inline:10px;text-align:center; }
+  .panel .principle { gap:0; }
+  .panel .name-source { font-size:13px; }
+  .panel .footer-main { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 20px; }
   .panel .start .submit { min-height:48px;width:100%; }
-  .panel .footer-main { gap:28px 20px; }
   .panel .footer-contact { gap:2px; }
   .home-closing>.green-footer { padding-bottom:50px; }
+}
+
+@media (max-width:1100px) and (prefers-reduced-motion:reduce) {
+  .m-nav-toggle span,.top-nav,.nav-disclosure summary svg { transition:none; }
+}
+@media (max-width:1100px) and (max-height:480px) {
+  body { --bar:54px; }
+  .top-nav>a,.top-nav .nav-disclosure summary { min-height:48px; }
 }

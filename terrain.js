@@ -1,4 +1,25 @@
-(function () {
+(() => {
+  function strokeBird(ctx, x, y, wingLength, size, wing, bank, dir, opacity) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(bank * dir * 0.65);
+    ctx.globalAlpha = opacity;
+    ctx.lineWidth = 1.3 * size;
+    ctx.beginPath();
+    ctx.moveTo(-wingLength, -wingLength * (0.15 + wing * 0.65 + bank * 0.28));
+    ctx.quadraticCurveTo(-wingLength * 0.4, -wingLength * 0.13, 0, wingLength * 0.13);
+    ctx.quadraticCurveTo(wingLength * 0.4, -wingLength * 0.13,
+      wingLength, -wingLength * (0.15 + wing * 0.65 - bank * 0.28));
+    ctx.stroke();
+    ctx.restore();
+  }
+
+(function startDesktopTerrain() {
+      var compact = window.matchMedia("(max-width: 1100px)");
+      if (compact.matches) {
+        compact.addEventListener("change", startDesktopTerrain, {once:true});
+        return;
+      }
       var canvas = document.getElementById("terrain-bg");
       if (!canvas) return;
       var ctx = canvas.getContext("2d");
@@ -221,18 +242,8 @@
           var burst = cycle < 0.42 ? Math.pow(Math.sin(cycle / 0.42 * Math.PI), 2) : 0;
           var wing = Math.sin(age * 10.5 + B.ph) * burst * (1 - birdNow.excursion * 0.6);
           var wingLength = 6.2 * B.sz * birdNow.scale;
-          ctx.save();
-          ctx.translate(birdNow.x, birdNow.y);
-          ctx.rotate(bank * flock.dir * 0.65);
-          ctx.globalAlpha = fade * (0.74 + birdNow.excursion * 0.12);
-          ctx.lineWidth = 1.3 * B.sz;
-          ctx.beginPath();
-          ctx.moveTo(-wingLength, -wingLength * (0.15 + wing * 0.65 + bank * 0.28));
-          ctx.quadraticCurveTo(-wingLength * 0.4, -wingLength * 0.13, 0, wingLength * 0.13);
-          ctx.quadraticCurveTo(wingLength * 0.4, -wingLength * 0.13,
-            wingLength, -wingLength * (0.15 + wing * 0.65 - bank * 0.28));
-          ctx.stroke();
-          ctx.restore();
+          strokeBird(ctx, birdNow.x, birdNow.y, wingLength, B.sz, wing, bank, flock.dir,
+            fade * (0.74 + birdNow.excursion * 0.12));
         }
         ctx.lineCap = "butt";
         ctx.globalAlpha = 1;
@@ -731,36 +742,189 @@
       function syncMotion() {
         cancelAnimationFrame(terrainFrame); previousTime = null;
         var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var mobile = matchMedia('(max-width: 1100px)').matches;
+        var mobile = compact.matches;
         animate = !manuallyPaused && !reducedMotion && !mobile;
         var toggle = document.querySelector('.terrain-toggle');
-        if (toggle) { toggle.textContent = animate ? 'Pause motion' : 'Play motion'; toggle.setAttribute('aria-pressed', String(!animate)); }
+        if (toggle && !mobile) { toggle.textContent = animate ? 'Pause motion' : 'Play motion'; toggle.setAttribute('aria-pressed', String(!animate)); }
         if (animate && !document.hidden) terrainFrame = requestAnimationFrame(frame);
         /* A resize clears the canvas before the media-query event can stop
            animation. Paint the still here too, regardless of event order. */
-        else if (!document.hidden && (reducedMotion || mobile)) drawStatic();
+        else if (!document.hidden && !mobile && reducedMotion) drawStatic();
       }
-      document.addEventListener('DOMContentLoaded', function() {
+      function bindMotion() {
         var toggle = document.querySelector('.terrain-toggle');
-        if (toggle) toggle.addEventListener('click', function() { manuallyPaused = !manuallyPaused; syncMotion(); });
-        syncMotion();
-      });
+        if (toggle) toggle.addEventListener('click', function() { if (!compact.matches) { manuallyPaused = !manuallyPaused; syncMotion(); } });
+      }
+      // An initial phone-to-desktop resize can run after DOMContentLoaded.
+      // Initialize the projection before binding motion can draw a still.
+      resize();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindMotion, {once:true});
+      } else bindMotion();
       document.addEventListener('visibilitychange', syncMotion);
       matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', syncMotion);
       matchMedia('(max-width: 1100px)').addEventListener('change', syncMotion);
 
-      resize();
-      window.addEventListener("resize", function () { resize(); if (!animate) drawStatic(); });
+      window.addEventListener("resize", function () {
+        if (compact.matches) return;
+        resize();
+        if (!animate) drawStatic();
+      });
       function drawStatic() {
-        /* Reduced-motion/mobile still: the same landscape and a passing flock. */
+        /* Reduced-motion still: the same landscape and a passing flock. */
         var t = 11.3;
         spawnFlock(t);
         flock.born = t - flock.dur * 0.42;
         draw(t);
         flock = null;
       }
-      if (animate) {
-        draw(terrainTime, 0);
-        terrainFrame = requestAnimationFrame(frame);
-      } else drawStatic();
+      if (animate) draw(terrainTime, 0);
+      syncMotion();
     })();
+
+/* The two phone canvases have different lifetimes. The wave settles after its
+   entrance. Only the small sky strip keeps drawing, and only while in view. */
+(function mobileTerrain() {
+  const sky = document.querySelector('.mobile-birds');
+  const canvas = document.querySelector('.mobile-field canvas');
+  if (!canvas || !sky) return;
+  const ctx = canvas.getContext('2d');
+  const air = sky.getContext('2d');
+  if (!ctx || !air) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width: 1100px)');
+  const toggle = document.querySelector('.terrain-toggle');
+  const peak = x => Math.exp(-x * x);
+  let w, h, columns, sw, sh, frame, previous;
+  let age = 0, visible = true, paused = false;
+  let scrolling = false, resumeTimer;
+  // Let native swipes and momentum finish before drawing more canvas frames.
+  function onScroll() {
+    if (!compact.matches || paused || motion.matches || (!visible && !scrolling)) return;
+    if (!scrolling) {
+      scrolling = true;
+      cancelAnimationFrame(frame);
+    }
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      scrolling = false;
+      if (visible) sync();
+    }, 140);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  function drawField(phase) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#fafbff';
+    const rows = Math.min(76, Math.max(48, Math.round(h / 3.5)));
+    for (let j = 0; j < rows; j++) {
+      const v = j / (rows - 1);
+      const perspective = .66 + v * .98;
+      const origin = .5 + .1 * Math.sin(v * 5 + phase * .5);
+      const fade = Math.min(1, v * 5, (1 - v) * 4);
+      for (let i = -columns; i <= columns; i++) {
+        const u = origin + i / columns * perspective;
+        const x = u + .066 * Math.sin(6 * v + 4 * u + phase) + .019 * Math.cos(6 * u - 3 * v);
+        if (x < -.015 || x > 1.015) continue;
+        // A long rising shoulder, an off-centre fold and a smaller cross-swell.
+        const crest = x - .71 + 1.05 * (v - .34) - phase * .12;
+        const ridge = peak(crest / (crest < 0 ? .32 : .33)) * peak((v - .34) / .25);
+        const swell = peak((x + .05 - 1.3 * (v - .58) + phase * .15) / .4) * peak((v - .58) / .29);
+        const fold = Math.sin(10 * x + 5 * v + phase) * Math.cos(7 * v - 3 * x);
+        const y = .29 + .86 * v - .425 * ridge - .335 * swell + .048 * fold
+          + .02 * Math.sin(14 * x - 7 * v + phase) - .04 * x;
+        ctx.globalAlpha = fade * (.3 + .65 * Math.max(ridge, swell) + .08 * fold);
+        ctx.beginPath();
+        ctx.arc(x * w, y * h, .55 + v * .72, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  // Stagger the wingbeats, flight heights and glides of the small flock.
+  // Horizontal and vertical offsets are relative to the lead bird.
+  const birds = [
+    [0, 0, 1.04], [-21, -8, .91], [-35, 6, 1], [-47, -13, .8],
+    [-61, 10, .86], [-72, -4, .77], [-91, 7, .71]
+  ];
+  function drawSky(t) {
+    air.clearRect(0, 0, sw, sh);
+    air.strokeStyle = '#f0f1f5';
+    air.lineCap = 'round';
+    const scale = Math.min(1.3, sw / 350);
+    const pass = t / (12 + sw / 88) + .41;
+    const dir = Math.floor(pass) % 2 ? 1 : -1;
+    const lead = (pass % 1) * (sw + 155 * scale) - 25 * scale;
+    const height = .5 + .1 * Math.sin(t * .62);
+    birds.forEach(([dx, dy, size], i) => {
+      const phase = i * 2.33 + .5;
+      const glide = Math.sin(t * .74 + phase);
+      const x = lead + scale * (dx + 5 * glide);
+      const y = sh * (height + dy / 70 + .085 * Math.sin(t * 1.08 + phase));
+      const bank = .25 * Math.cos(t * 1.08 + phase) + .15 * Math.cos(t * .62);
+      const pulse = Math.max(0, Math.cos(t * 1.42 + phase));
+      const wing = .15 + Math.sin(t * (10 + size) + phase) * pulse;
+      strokeBird(air, dir === 1 ? x : sw - x, y, 6.65 * size * scale, size,
+        wing, bank, dir, .38 + .48 * size);
+    });
+  }
+
+  function tick(time) {
+    if (time - previous >= 32) {
+      const before = age;
+      age += Math.min(.1, (time - previous) / 1000);
+      previous = time;
+      drawSky(age);
+      if (before < 4) drawField(-.65 * Math.max(0, 1 - age / 4) ** 2);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (!compact.matches) return;
+    if (toggle) {
+      toggle.textContent = paused ? 'Play motion' : 'Pause motion';
+      toggle.setAttribute('aria-pressed', String(paused));
+    }
+    if (!sw || !w || document.hidden) return;
+    drawSky(motion.matches ? 0 : age);
+    drawField(motion.matches ? 0 : -.65 * Math.max(0, 1 - age / 4) ** 2);
+    if (!motion.matches && !paused && visible && !scrolling) {
+      previous = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  function resize() {
+    sw = sky.clientWidth;
+    sh = sky.clientHeight;
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    if (sw && w) {
+      columns = Math.min(155, Math.ceil(w / 4.2));
+      const scale = Math.min(devicePixelRatio, 2);
+      for (const context of [ctx, air]) {
+        const el = context.canvas;
+        el.width = Math.round(el.clientWidth * scale);
+        el.height = Math.round(el.clientHeight * scale);
+        context.setTransform(scale, 0, 0, scale, 0, 0);
+      }
+    }
+    sync();
+  }
+  const layout = new ResizeObserver(resize);
+  layout.observe(canvas);
+  layout.observe(sky);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) sync();
+    else cancelAnimationFrame(frame);
+  }).observe(sky);
+  motion.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  toggle?.addEventListener('click', () => {
+    if (compact.matches) { paused = !paused; sync(); }
+  });
+})();
+})();
