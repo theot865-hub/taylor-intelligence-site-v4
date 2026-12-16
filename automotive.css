@@ -1,4 +1,4 @@
-/* The curved panel rises on the left and dips over the credentials. */
+/* The curved panel rises on the left and dips over the demo. */
 .automotive-site .panel {
   --hero-top: clamp(64px, 8.5vh, 92px);
   padding-top: var(--hero-top);
@@ -115,18 +115,6 @@
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .film-cover svg { transition:scale .2s ease;transform-origin:90% 0; }
   .film-launch:hover svg { scale:1.09; }
-}
-@media (min-width:1101px) {
-  .automotive-hero-intro {
-    display:grid;
-    grid-template-columns:max-content 1fr;
-    column-gap:clamp(22px,2vw,36px);
-    align-items:center;
-  }
-  .automotive-hero-intro p { grid-column:1/-1; }
-  .hero-guarantee { grid-column:1/-1;margin:12px 0 20px;max-width:none; }
-  .automotive-hero .hero-contact.purchase-button { grid-area:3/1; }
-  .film-launch { grid-area:3/2;justify-self:start;scroll-margin-top:24vh; }
 }
 #film-player {
   position:fixed;inset:0;
@@ -465,46 +453,105 @@ html:has(#film-player[open]),body:has(#film-player[open]) .scroll-area { overflo
   .automotive-site .green-footer .terrain-toggle { display:block;min-height:44px; }
 }
 
-/* Keep the main action and the film together under the promise. */
+/* One poster and one set of links in both layouts. On desktop the film sits
+   opposite the copy, with both actions aligned above the credential row. */
 @media screen and (min-width:1101px) {
+  .automotive-site { --landscape:clamp(24vh,42vh - 116px,30vh); }
+  .automotive-site .hero-spacer { height:var(--landscape); }
+  .automotive-site .panel { --hero-top:clamp(48px,7.6vh,96px); }
+  .automotive-hero {
+    grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+    gap:0 clamp(38px,4vw,80px);
+    min-height:min(calc(100vh - var(--landscape) - var(--hero-top)),max(610px,46vw),806px);
+    margin-bottom:0;
+  }
+  .automotive-hero-copy,.automotive-hero-intro { display:contents; }
   .automotive-hero .hero-title {
+    grid-area:1/1;
     color:var(--paper);
-    font:580 clamp(43px, min(4.36vw, 7.2vh), 78px)/1.055 Manrope,Arial,sans-serif;
-    letter-spacing:-.057em;
+    font:580 clamp(43px,min(4.36vw,7.2vh),78px)/1.055 Manrope,Arial,sans-serif;
+    letter-spacing:-.055em;
   }
   .automotive-hero .hero-title>span { color:inherit; }
-  .automotive-hero-intro { margin-top:clamp(20px,2.6vh,34px); }
-  .automotive-hero { margin-bottom:clamp(32px,5vh,68px); }
-  .automotive-hero-intro p { color:var(--copy); }
-  .hero-guarantee { margin:16px 0 24px; }
-  .hero-guarantee span { color:var(--quiet); }
-  .film-launch { color:var(--paper); }
-  .film-duration { color:var(--quiet); }
-  .film-cover img { outline:1px solid #ffffff29; }
-  .automotive-hero .hero-contact.purchase-button { font-size:14px;gap:22px;padding-inline:20px; }
+  .automotive-hero-intro p {
+    grid-area:2/1;
+    margin-top:clamp(16px,2.45vh,32px);
+    color:var(--copy);
+  }
+  .hero-guarantee { grid-area:3/1;margin:16px 0 24px;max-width:none; }
+  .hero-guarantee span { color:var(--ice); }
+  .automotive-hero .hero-contact.purchase-button {
+    grid-area:4/1;place-self:end start;
+    font-size:14px;gap:22px;padding-inline:20px;
+    background:#d3eaff;border-color:#d3eaff;border-radius:5px;
+  }
+  .automotive-hero .hero-contact.purchase-button:hover { background:#e7f4ff; }
   .automotive-hero .hero-contact svg { display:block; }
+
+  .film-launch {
+    --inset:clamp(15px,1.5vw,26px);
+    --play:clamp(38px,min(3.3vw,5.8vh),60px);
+    grid-area:1/2/5/3;place-self:end;
+    position:relative;display:block;
+    width:min(100%,60vh,760px);
+    /* Clear the low side of the 18vh panel curve. */
+    margin-top:calc(18vh + 28px - var(--hero-top));
+    scroll-margin-top:32vh;
+    border-radius:12px;
+    color:white;background:#121519;
+    box-shadow:0 12px 30px -12px #06090e80,0 0 0 1px #c6def46b;
+  }
+  .film-cover { display:block;width:100%;border-radius:inherit;overflow:hidden; }
+  .film-cover img { border-radius:0;filter:saturate(1.65) brightness(1.09); }
+  .film-cover::after {
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse 46% 24% at 16% 88%,#0a1019 25%,#0a1019e0 58%,transparent),
+               linear-gradient(0deg,#060c17df,transparent 35%);
+  }
+  .film-cover svg {
+    z-index:1;inset:auto auto var(--inset) var(--inset);width:var(--play);
+    transform:none;transform-origin:center;
+  }
+  .film-cover circle { fill:var(--ice); }
+  .film-launch>span+span {
+    display:flex;align-items:center;gap:13px;position:absolute;
+    bottom:var(--inset);left:calc(var(--inset) + var(--play) + 12px);
+    height:var(--play);font-size:clamp(15px,1.17vw,20px);
+  }
+  .film-duration { margin:0;padding-left:13px;border-left:1px solid #ffffff61;color:#e1ebf6;font-size:14px; }
+  .film-launch:is(:hover,:focus-visible) { outline:2px solid var(--ice);outline-offset:3px; }
+  .film-launch:hover circle { fill:white; }
+
   .course-credentials {
-    color:var(--paper);
-    margin-top:calc(18vh + 38px - var(--hero-top));
+    display:grid;grid-area:5/1/6/-1;align-self:end;align-items:center;
+    grid-template-columns:minmax(122px,.34fr) 2fr;
+    column-gap:3vw;margin-top:clamp(24px,4vh,54px);
+    padding-block:clamp(18px,2.55vh,36px);
+    border-top:1px solid var(--line);color:var(--paper);
   }
   .panel .course-credentials .credentials-heading {
-    display:block;font:550 14px/1.4 Manrope,Arial,sans-serif;
-    color:var(--quiet);letter-spacing:-.012em;
-    padding-bottom:16px;border-bottom:1px solid var(--line);
+    display:block;max-width:14ch;margin:0;
+    font:550 clamp(14px,1.1vw,18px)/1.4 Manrope,Arial,sans-serif;
+    color:var(--copy);letter-spacing:-.012em;
   }
+  .credential-spread { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw; }
   .credential-spread li:not([hidden]) {
-    position:relative;grid-template-columns:clamp(60px,5vw,80px) 1fr;
-    gap:clamp(20px,2vw,32px);
-    padding-block:clamp(22px,2vw,34px);
-    border-color:var(--line);
+    position:relative;grid-template-columns:clamp(62px,4.95vw,98px) minmax(0,1fr);
+    gap:clamp(14px,1.2vw,22px);padding:0;border:0;
   }
-  .credential-logo { filter:brightness(0) invert(1);opacity:.92; }
-  .credential-logo-aws { filter:grayscale(1) invert(1) brightness(1.25);mix-blend-mode:screen;justify-self:center; }
+  /* The AWS mark has an opaque white backing. Reverse the lightness and
+     restore its hue, then blend away the backing on the dark surface. */
+  .credential-logo-aws {
+    width:86%;justify-self:center;
+    filter:invert(1) hue-rotate(187deg) saturate(1.3) brightness(1.42);
+    mix-blend-mode:screen;
+  }
+  .credential-logo-ibm { filter:brightness(1.85) saturate(.8); }
   .credential-spread :is(a,h2) {
-    display:flex;align-items:center;gap:20px;
+    display:flex;align-items:center;gap:14px;
     color:var(--paper);text-decoration:none;
-    font:550 clamp(15px,1.18vw,20px)/1.4 Manrope,Arial,sans-serif;letter-spacing:-.025em;
-    text-wrap:pretty;
+    font:500 clamp(14px,1.06vw,18px)/1.4 Manrope,Arial,sans-serif;
+    letter-spacing:-.018em;text-wrap:pretty;
   }
   .credential-spread a { min-height:44px; }
   .credential-spread a::before { content:"";position:absolute;inset:0; }
@@ -512,7 +559,7 @@ html:has(#film-player[open]),body:has(#film-player[open]) .scroll-area { overflo
     content:"";margin-left:auto;width:14px;height:14px;flex:none;
     background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23babcc0' stroke-width='1.5'%3E%3Cpath d='M2 14 14 2M3 2h11v11'/%3E%3C/svg%3E");
   }
-  .credential-spread a:is(:hover,:focus-visible) { color:white;text-decoration:underline;text-underline-offset:4px; }
+  .credential-spread a:is(:hover,:focus-visible) { color:var(--ice);text-decoration:underline;text-underline-offset:4px; }
 
   .panel .client-proof { margin-top:0;padding:clamp(13px,2vh,22px) 0; }
   .panel .client-logos>div { height:42px; }
@@ -520,12 +567,7 @@ html:has(#film-player[open]),body:has(#film-player[open]) .scroll-area { overflo
 }
 
 @media screen and (min-width:1101px) and (max-height:800px) {
-  .automotive-site .hero-spacer { height:29vh; }
-  .automotive-site .panel { --hero-top:7.6vh; }
-  .automotive-hero-intro { margin-top:17px; }
-  .automotive-hero-intro p { font-size:16px; }
+  .automotive-hero-intro p { margin-top:15px;font-size:16px; }
   .hero-guarantee { margin:12px 0 18px;font-size:16px; }
-  .automotive-hero { margin-bottom:32px; }
-  .course-credentials { margin-top:calc(18vh + 24px - var(--hero-top)); }
-  .credential-spread li:not([hidden]) { padding-block:18px; }
+  .course-credentials { margin-top:3.5vh;padding-block:2.2vh; }
 }

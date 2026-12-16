@@ -69,16 +69,17 @@
 /* The two desktop curves frame the original animated landscape. */
 @media screen and (min-width:1101px) {
   :root {
-    --sheet:#242528;
-    --rim:#73767c;
-    --surface:#2e3034;
-    --line:#46484d;
-    --paper:#eeefef;
-    --copy:#c8cacf;
-    --quiet:#b0b3ba;
+    --sheet:#383c42;
+    --rim:#979ea8;
+    --surface:#444951;
+    --line:#5a6068;
+    --paper:#f7f8fa;
+    --copy:#dde0e5;
+    --quiet:#c2c8d1;
+    --ice:#a8d6ff;
   }
   .topbar path {
-    fill:#202124;stroke:var(--rim);stroke-width:1;
+    fill:#32363c;stroke:var(--rim);stroke-width:1;
     vector-effect:non-scaling-stroke;
   }
   .top-nav { right:4.5%; }
@@ -91,10 +92,10 @@
   .top-nav>a[aria-current] { text-decoration:underline;text-underline-offset:7px; }
   .top-nav .nav-contact { color:var(--paper); }
   .top-nav a:focus-visible,.brand-lockup:focus-visible { outline-color:var(--paper); }
-  .hero-video-bg { background:#09090a;filter:grayscale(1) contrast(1.12); }
+  .hero-video-bg { background:#09090a;filter:grayscale(1) sepia(.32) hue-rotate(165deg) saturate(1.7) contrast(1.09); }
   .panel { color:var(--paper); }
   .panel::before {
-    background:linear-gradient(#2b2c30,var(--sheet));
+    background:linear-gradient(#42464d,var(--sheet));
     mask:var(--cap) top / 100% 100% no-repeat;
   }
   .panel::after { background:var(--sheet);box-shadow:0 100vh 0 var(--sheet); }
@@ -107,7 +108,7 @@
   .panel .team-member a { color:var(--paper);text-underline-offset:3px; }
   .panel .team-member a:hover { color:white; }
   .panel .green-footer .credential-verification { border-color:var(--line); }
-  .panel .start :is(input[type="text"],input[type="email"],textarea) { border-color:#80838b; }
+  .panel .start :is(input[type="text"],input[type="email"],textarea) { border-color:#999fa9; }
   /* Keep both columns in flow so the next section clears the longer one. */
   .service-page .panel { padding-top:0; }
   .service-page .page-hero {

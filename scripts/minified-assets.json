@@ -21,11 +21,11 @@
   },
   "agency-theme.css": {
     "minified": "agency-theme.min.css",
-    "sourceSha256": "1a66268b243d85951b88c46e49c4590b3ea427b1adf3dce8a7d2c8db5fa1b6e4"
+    "sourceSha256": "a0b9827d6d3183866c6f014deedc4ec5d2c36e43c3cdb00fb1bd80b5dc261386"
   },
   "automotive.css": {
     "minified": "automotive.min.css",
-    "sourceSha256": "1ab2008ed08a29a72d4245140dc6f7a5b1fec7ddb0227f1b1521262040e65603"
+    "sourceSha256": "660081086733ebbaa8d5a4150a06787108b31b6971c17679b1697a610be9711b"
   },
   "terrain.js": {
     "minified": "terrain.min.js",
